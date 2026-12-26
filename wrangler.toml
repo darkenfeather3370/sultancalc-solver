@@ -1,0 +1,16 @@
+name = "sultancalc-solver"
+main = "worker/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+GEMINI_MODEL = "gemini-3.5-flash"
+DAILY_AI_LIMIT = "200"
+
+# Per-IP rate limit: 10 AI solves per minute per IP.
+[[ratelimits]]
+name = "AI_RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
